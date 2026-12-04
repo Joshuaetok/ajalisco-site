@@ -1,0 +1,94 @@
+<!--
+  Shop page banner — matches the GitHub Pages site exactly:
+  https://joshuaetok.github.io/ajalisco-site/#/shop
+  (same heading style and copy as the live "Shop" banner in styles.css's
+  .banner/.banner h1/.banner p rules)
+
+  HOW TO USE THIS IN THE NATIVE WORDPRESS EDITOR:
+  1. Add a "Custom HTML" block (search for it by name when you click the
+     + to add a block — it is NOT the "Code" block, which just displays
+     text as code instead of rendering it, and it is NOT a Paragraph
+     block, which will escape or mangle this markup).
+  2. Paste the HTML below into that Custom HTML block.
+  3. The block editor itself will show you the raw code — that's normal,
+     Custom HTML blocks always look like that while editing. Click the
+     block's "Preview" toggle, or just view/preview the actual page, to
+     see it rendered as the banner.
+  4. Paste the "Additional CSS" block further down into Appearance →
+     Customize → Additional CSS. See why below — this isn't optional
+     cosmetic polish, it's the only reliable way to get the gradient at
+     all on this site.
+
+  CONFIRMED ON THE LIVE SITE: when this was first pasted with the
+  gradient written as an inline style="background:...gradient(...)"
+  property directly in the HTML, WordPress's content sanitizer silently
+  stripped just that one property out of the style="" attribute —
+  position/overflow/text-align/color/padding all survived, but
+  "background" with gradient functions did not. (Checked by re-fetching
+  the live page's own HTML afterward: the style attribute came back with
+  every property except background.) This is normal WordPress behavior
+  for content pasted into a block — it only allows a safelist of CSS
+  properties/values through, and gradient functions aren't on it for
+  many roles/security setups. A <style> tag in page content is at the
+  same risk for the same reason, which is why there's no @keyframes
+  animation in this file either.
+
+  Appearance → Customize → Additional CSS is NOT subject to that
+  filtering at all — it's saved as pure CSS and printed in a real
+  <style> tag in the page <head>, so gradients, animations, anything,
+  survive every time regardless of role or plugins. That's why the
+  gradient and the optional bubble animation both live there instead of
+  inline below.
+-->
+
+<!-- ============ PASTE THIS INTO THE CUSTOM HTML BLOCK ============ -->
+<div class="shop-banner-wrapper" style="position:relative;overflow:hidden;text-align:center;color:#ffffff;padding:60px 20px;background-color:#0256DB;">
+  <div class="banner-content" style="position:relative;width:min(1220px, 100%);margin:0 auto;padding:0 clamp(16px, 4vw, 36px);box-sizing:border-box;">
+    <h1 style="margin:0;font-family:'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;font-size:clamp(30px, 4.4vw, 52px);letter-spacing:.06em;text-transform:uppercase;color:#ffffff;">Shop</h1>
+    <div aria-hidden="true" style="width:64px;height:4px;margin:14px auto 0;border-radius:3px;background:#6FC324;"></div>
+    <p style="margin:14px 0 0;font-family:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:400;font-size:18px;line-height:1.7;color:#D6E4FF;">Discover our premium products and exclusive offers</p>
+  </div>
+</div>
+
+<!-- ======= PASTE THIS INTO Appearance → Customize → Additional CSS ======= -->
+<!--
+.shop-banner-wrapper {
+  background: radial-gradient(700px 300px at 85% 0%, rgba(90,160,255,.5), transparent 60%),
+              linear-gradient(160deg, #0A64F0, #0256DB 55%, #0243A8);
+}
+-->
+
+<!--
+  OPTIONAL — the rising-bubbles animation, also via Additional CSS (same
+  reason: @keyframes and an animation shorthand would risk being stripped
+  if written inline in the HTML block instead). Add this to Additional
+  CSS alongside the gradient rule above:
+
+  @keyframes shopBannerBubbleRise {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translate(24px, -120vh); opacity: .2; }
+  }
+  .shop-banner-wrapper { isolation: isolate; }
+  .shop-banner-wrapper .shop-bubble {
+    position: absolute; bottom: -70px; width: 20px; aspect-ratio: 1;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.2) 22%, rgba(255,255,255,.05) 62%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+    animation: shopBannerBubbleRise var(--d) linear infinite;
+    animation-delay: var(--dl);
+  }
+
+  Then add this inside the Custom HTML block, just inside the opening
+  <div class="shop-banner-wrapper" ...> tag above (right after it,
+  before "banner-content"):
+
+  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;">
+    <i class="shop-bubble" style="left:5%;--d:17s;--dl:-3s;"></i>
+    <i class="shop-bubble" style="left:14%;--d:12s;--dl:-8s;"></i>
+    <i class="shop-bubble" style="left:24%;--d:23s;--dl:-14s;"></i>
+    <i class="shop-bubble" style="left:37%;--d:14s;--dl:-2s;"></i>
+    <i class="shop-bubble" style="left:49%;--d:27s;--dl:-18s;"></i>
+    <i class="shop-bubble" style="left:58%;--d:11s;--dl:-6s;"></i>
+  </div>
+-->

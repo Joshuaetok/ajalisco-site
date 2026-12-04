@@ -60,9 +60,9 @@
 .ajx-careers .job--viewall__count { font: 700 26px var(--f-head); color: var(--blue); }
 .ajx-careers .job--viewall__label { font: 600 15px var(--f-head); color: var(--blue); }
 
-.ajx-careers button.ajx-jobs__nav {
+.ajx-careers .ajx-jobs__nav {
   position: absolute !important; top: 50% !important; translate: 0 -50%; z-index: 2;
-  box-sizing: border-box !important; display: grid !important; place-items: center;
+  box-sizing: border-box !important; display: grid; place-items: center;
   width: 42px !important; height: 42px !important; min-width: 42px !important; max-width: 42px !important; min-height: 42px !important; max-height: 42px !important;
   margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important;
   background: #fff; color: var(--blue); box-shadow: var(--sh-lg);
@@ -76,7 +76,7 @@
 .ajx-careers.ajx-careers--grid .ajx-jobs-wrap { padding: 0; }
 .ajx-careers.ajx-careers--grid .ajx-jobs { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; scroll-snap-type: none; padding: 0; margin: 0; }
 .ajx-careers.ajx-careers--grid .job { flex: none; scroll-snap-align: none; }
-.ajx-careers.ajx-careers--grid .ajx-jobs__nav { display: none; }
+.ajx-careers.ajx-careers--grid .ajx-jobs__nav { display: none !important; }
 @media (max-width: 900px) {
   .ajx-careers.ajx-careers--grid .ajx-jobs { grid-template-columns: repeat(2, 1fr); }
 }
@@ -90,7 +90,14 @@
 .ajx-careers dialog.ajx-modal::backdrop { background: rgba(10,22,60,.55); backdrop-filter: blur(4px); }
 .ajx-careers dialog.ajx-modal[open] { animation: ajxSheetIn .35s var(--ease); }
 @keyframes ajxSheetIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
-.ajx-careers .modal__close { position: absolute; z-index: 5; top: 14px; right: 14px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #F5F5F5; cursor: pointer; font-size: 18px; }
+.ajx-careers .modal__close {
+  position: absolute !important; top: 14px !important; right: 14px !important; z-index: 5;
+  box-sizing: border-box !important; display: grid; place-items: center;
+  width: 42px !important; height: 42px !important; min-width: 42px !important; max-width: 42px !important; min-height: 42px !important; max-height: 42px !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important;
+  background: #F5F5F5; cursor: pointer;
+  font: 400 18px/1 var(--f-body) !important; line-height: 1 !important;
+}
 .ajx-modal__inner { padding: 36px 34px 30px; display: grid; gap: 14px; }
 .ajx-careers .jobview h2, .ajx-careers .jobapply h2 { font: 700 28px var(--f-head); color: var(--blue); margin: 6px 0 0; }
 .ajx-careers .jobview__sum { font-size: 16px; line-height: 1.7; margin: 0; }
@@ -138,7 +145,7 @@
 @media (max-width: 640px) {
   .ajx-careers .job { flex-basis: 82%; }
   .ajx-careers .ajx-jobs-wrap { padding: 0; }
-  .ajx-careers .ajx-jobs__nav { display: none; }
+  .ajx-careers .ajx-jobs__nav { display: none !important; }
   .ajx-modal__inner { padding: 26px 20px 22px; }
   .ajx-careers dialog.ajx-modal { border-radius: 22px 22px 0 0; margin: auto 0 0; width: 100%; max-width: 100%; }
 }
