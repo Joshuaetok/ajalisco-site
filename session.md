@@ -4,6 +4,14 @@
 - **GitHub Repository:** `Joshuaetok/ajalisco-site` (public, `main`)
 - **Summary:** Ajalisco Production Industries website & GitHub Pages deployment + WordPress careers/shop redesign
 
+<!-- codespaces:start -->
+## Where To Run (Codespaces)
+- **Run, build, test, serve, render or convert this project in the `Joshuaetok/dev-env` GitHub Codespace, not in Termux.** Termux is only for editing, git and running `claude` / `agy`.
+- **Codespace path:** `/workspaces/ajalisco-site` (git: commit + push in Termux, then `cs go .` pulls it there)
+- **From this directory in Termux:** `cs up` → `cs go .` → `cs run . "<command>"`
+- **Full rules:** `~/dev-env/CODESPACES.md` (also in the `Joshuaetok/dev-env` repo). Added 2026-12-25.
+<!-- codespaces:end -->
+
 ## What Has Been Done
 Ajalisco Production Industries website (`ajalisco-site` on GitHub Pages) + Elementor `home.json`, `shop-banner.txt`, `wordpress-plugin/ajalisco-careers` updates.
 
